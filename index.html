@@ -64,6 +64,7 @@ if (GA4_ID) {
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){ dataLayer.push(arguments); };
   gtag('js', new Date());
+  if (IS_INTERNAL) window['ga-disable-'+GA4_ID] = true;  /* 除外端末は送信自体を止める */
   gtag('config', GA4_ID, IS_INTERNAL ? { traffic_type: 'internal' } : {});
 }
 
