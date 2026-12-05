@@ -439,6 +439,14 @@ body{font-size:15.5px}
 .mailsub{text-align:center;margin:18px 0 0;font-size:12.5px}
 .mailsub a{color:rgba(244,238,226,.62);text-decoration:none;border-bottom:1px solid rgba(244,238,226,.25)}
 .mailsub a:hover{color:var(--gold-l)}
+.askbox{max-width:440px;margin:22px auto 0;text-align:left;border:1px solid rgba(201,162,39,.35);border-radius:10px;padding:18px 18px 16px;background:rgba(255,255,255,.04)}
+.askbox h3{font-size:15px;margin:0 0 4px;color:var(--gold-l);font-weight:600;text-align:center}
+.askbox .an{font-size:12px;opacity:.75;margin:0 0 12px;text-align:center}
+.askbox label{display:block;font-size:12px;margin:10px 0 4px;opacity:.85}
+.askbox input,.askbox textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.95);color:#1a1a1a}
+.askbox textarea{min-height:96px;resize:vertical}
+.askbox button{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:999px;background:var(--gold-l);color:#1a1a1a;font-size:15px;font-weight:600;cursor:pointer}
+.askbox .af{font-size:11.5px;opacity:.65;margin:10px 0 0;text-align:center}
 .stars{display:block;font-size:13px;color:var(--gold);letter-spacing:.06em;margin-bottom:8px}
 .stars i{font-style:normal;font-size:11.5px;color:var(--sub);letter-spacing:0}
 
@@ -915,6 +923,7 @@ body{font-size:15.5px}
         </div>
         <p class="ctanote">22問・約5分・無料　／　結果はその場で表示</p>
         <p class="fine"><a href="#offer" style="color:var(--gold-l);border-bottom:1px solid rgba(201,162,39,.4);text-decoration:none">経営診断セッション（無料・毎月<span data-session-limit>3</span>名）はこちら →</a></p>
+        <p class="fine" style="margin-top:6px"><a href="#ask" data-ask="lp_hero" style="color:rgba(244,238,226,.8);border-bottom:1px solid rgba(244,238,226,.3);text-decoration:none">LINEを使わず、メールで質問だけする →</a></p>
         <p class="slots" id="slotsHero"></p>
       </div>
       <div class="heroimg"><img src="/assets/img/hero-84cb4994.webp" alt="HiMaWaRi合同会社 代表 飯村惇"></div>
@@ -1300,7 +1309,18 @@ body{font-size:15.5px}
     <div style="max-width:440px;margin:0 auto">
       <a class="linebtn" data-line="lp_footer" href="https://lin.ee/TypjZLM" target="_blank" rel="noopener">公式LINEで相談する<small>経営診断セッションのお申し込みもこちらから</small></a>
     </div>
-    <p class="mailsub"><a href="mailto:KimonoCEO@kimonoceo.com">メールでのお問い合わせはこちら</a></p>
+    <form class="askbox" id="ask" onsubmit="return askSend(event)">
+      <h3>LINEを使わず、メールで質問だけする</h3>
+      <p class="an">登録は不要です。代表の飯村が直接お返事します。</p>
+      <label for="askName">お名前</label>
+      <input id="askName" name="name" autocomplete="name" required>
+      <label for="askCo">会社名（任意）</label>
+      <input id="askCo" name="company" autocomplete="organization">
+      <label for="askQ">ご質問・ご相談の内容</label>
+      <textarea id="askQ" name="q" required placeholder="例：社員10名の会社です。判断が自分に集中していて、何から手をつければいいか知りたいです。"></textarea>
+      <button type="submit">メールを作成して送る</button>
+      <p class="af">押すとお使いのメールアプリが開き、宛先と本文が入った状態になります。<br>開かない場合は KimonoCEO@kimonoceo.com へ直接お送りください。</p>
+    </form>
     <address style="font-style:normal;margin:26px auto 0;max-width:520px;font-size:13px;line-height:1.9;color:rgba(255,255,255,.75)">
       <b style="color:var(--gold-l);font-weight:400">HiMaWaRi合同会社</b><br>
       〒153-0051 東京都目黒区上目黒1-16-12（中目黒駅から徒歩5分）<br>
@@ -1878,6 +1898,18 @@ update();
     }
   } catch(e) {}
 })();
+</script>
+<script>
+function askSend(e){
+  e.preventDefault();
+  var n=document.getElementById('askName').value.trim(),c=document.getElementById('askCo').value.trim(),q=document.getElementById('askQ').value.trim();
+  if(!n||!q) return false;
+  var body='お名前：'+n+'\n会社名：'+(c||'—')+'\n\n'+q+'\n\n（kimonoceo.com のフォームから作成）';
+  try{ if(window.gtag) gtag('event','mail_question_click',{placement:'lp_final'}); }catch(err){}
+  location.href='mailto:KimonoCEO@kimonoceo.com?subject='+encodeURIComponent('【ご質問】'+n+(c?'（'+c+'）':''))+'&body='+encodeURIComponent(body);
+  return false;
+}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ask]');if(a){try{if(window.gtag)gtag('event','mail_question_open',{placement:a.getAttribute('data-ask')});}catch(err){}}});
 </script>
 </body>
 </html>
